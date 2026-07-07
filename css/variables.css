@@ -1,0 +1,11 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --text:#2f3a45;
+  --sub:#7b8794;
+  --line:#e6edf3;
+  --main:#6f93c8;
+  --main-soft:#edf4ff;
+  --shadow:0 10px 28px rgba(45,65,90,.08);
+  --radius:22px;
+}

@@ -1,0 +1,25 @@
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:26px 20px 96px;
+  background:
+    radial-gradient(circle at top right, rgba(159,184,216,.25), transparent 34%),
+    var(--bg);
+}
+
+.page{
+  animation:fade .22s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
