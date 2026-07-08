@@ -1,112 +1,65 @@
-
-
-<div class="form-group">
-
-  <label>名刺（表）</label>
-
-  <label class="photo-card">
-
-<input id="frontImage" type="file" accept="image/*" capture="environment" hidden>
-<div id="frontPreview" class="photo-placeholder">
-
-      <div class="camera-icon">📷</div>
-
-      <h3>タップして撮影</h3>
-
-      <p>名刺の表面を撮影します</p>
-
-    </div>
-
-  </label>
-
-</div>
-
-
-<div class="form-group">
-
-  <label>名刺（裏・任意）</label>
-
-  <label class="photo-card">
-
-<input id="backImage" type="file" accept="image/*" capture="environment" hidden>
-<div id="backPreview" class="photo-placeholder">
-
-      <div class="camera-icon">📷</div>
-
-      <h3>タップして撮影</h3>
-
-      <p>裏面がある場合のみ</p>
-
-    </div>
-
-  </label>
-
-</div>
-
 <section class="page">
 
   <header class="page-header">
-
     <div class="brand">
       <h1>名刺登録</h1>
       <p>新しいご縁を登録します</p>
     </div>
-
   </header>
 
   <section class="card">
 
     <div class="form-group">
+      <label>名刺（表）</label>
+      <label class="photo-card">
+        <input id="frontImage" type="file" accept="image/*" capture="environment" hidden>
+        <div id="frontPreview" class="photo-placeholder">
+          <div class="camera-icon">📷</div>
+          <h3>タップして撮影</h3>
+          <p>名刺の表面を撮影します</p>
+        </div>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>名刺（裏・任意）</label>
+      <label class="photo-card">
+        <input id="backImage" type="file" accept="image/*" capture="environment" hidden>
+        <div id="backPreview" class="photo-placeholder">
+          <div class="camera-icon">📷</div>
+          <h3>タップして撮影</h3>
+          <p>裏面がある場合のみ</p>
+        </div>
+      </label>
+    </div>
+
+    <div class="form-group">
       <label>会社名</label>
-      <input
-        id="company"
-        class="text-input"
-        type="text"
-        placeholder="株式会社〇〇">
+      <input id="company" class="text-input" type="text" placeholder="株式会社〇〇">
     </div>
 
     <div class="form-group">
       <label>氏名</label>
-      <input
-        id="name"
-        class="text-input"
-        type="text"
-        placeholder="山田 太郎">
+      <input id="name" class="text-input" type="text" placeholder="山田 太郎">
     </div>
 
     <div class="form-group">
       <label>電話番号</label>
-      <input
-        id="tel"
-        class="text-input"
-        type="tel"
-        placeholder="090-1234-5678">
+      <input id="tel" class="text-input" type="tel" placeholder="090-1234-5678">
     </div>
 
     <div class="form-group">
       <label>メールアドレス</label>
-      <input
-        id="mail"
-        class="text-input"
-        type="email"
-        placeholder="sample@example.com">
+      <input id="mail" class="text-input" type="email" placeholder="sample@example.com">
     </div>
 
     <div class="form-group">
       <label>メモ</label>
-      <textarea
-        id="memo"
-        class="text-area"
-        rows="5"
-        placeholder="名刺交換した場所や会話内容など"></textarea>
+      <textarea id="memo" class="text-area" rows="5" placeholder="名刺交換した場所や会話内容など"></textarea>
     </div>
 
-    <button
-      id="saveContactButton"
-      class="primary-button">
-
+    <button id="saveContactButton" class="primary-button">
       登録する
-
     </button>
 
   </section>
