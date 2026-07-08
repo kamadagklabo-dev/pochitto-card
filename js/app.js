@@ -18,85 +18,76 @@ contacts() {
     </div>
   `;
 },
+
 form() {
-let frontImageBase64 = "";
-let backImageBase64 = "";
-  const button = document.getElementById('saveContactButton');
+  let frontImageBase64 = "";
+  let backImageBase64 = "";
+
+  const front = document.getElementById("frontImage");
+  const back = document.getElementById("backImage");
+
+  if (front) {
+    front.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        frontImageBase64 = reader.result;
+
+        document.getElementById("frontPreview").innerHTML = `
+          <img src="${reader.result}" class="photo-preview">
+        `;
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (back) {
+    back.addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        backImageBase64 = reader.result;
+
+        document.getElementById("backPreview").innerHTML = `
+          <img src="${reader.result}" class="photo-preview">
+        `;
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  const button = document.getElementById("saveContactButton");
 
   if (!button) return;
 
-  button.addEventListener('click', async () => {
+  button.addEventListener("click", async () => {
     const data = {
-      company: document.getElementById('company').value,
-      name: document.getElementById('name').value,
-      phone: document.getElementById('tel').value,
-      email: document.getElementById('mail').value,
-      memo: document.getElementById('memo').value,
+      company: document.getElementById("company").value,
+      name: document.getElementById("name").value,
+      phone: document.getElementById("tel").value,
+      email: document.getElementById("mail").value,
+      memo: document.getElementById("memo").value,
       frontImageBase64,
-backImageBase64,
+      backImageBase64
     };
 
     if (!data.company || !data.name) {
-      alert('会社名と氏名を入力してください。');
+      alert("会社名と氏名を入力してください。");
       return;
     }
 
-    try {
-      await API.post('addContact', data);
+    await API.post("addContact", data);
 
-      alert('名刺を登録しました。');
-
-      Router.show('contacts');
-
-    } catch (err) {
-      alert('登録に失敗しました。');
-      console.error(err);
-    }
-const front = document.getElementById("frontImage");
-
-front.addEventListener("change", e => {
-
-  const file = e.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-
-    frontImageBase64 = reader.result;
-
-    document.getElementById("frontPreview").innerHTML = `
-      <img src="${reader.result}" class="photo-preview">
-    `;
-
-  };
-
-  reader.readAsDataURL(file);
-
-});
-
-const back = document.getElementById("backImage");
-
-back.addEventListener("change", e => {
-
-  const file = e.target.files[0];
-  if (!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-
-    backImageBase64 = reader.result;
-
-    document.getElementById("backPreview").innerHTML = `
-      <img src="${reader.result}" class="photo-preview">
-    `;
-
-  };
-
-  reader.readAsDataURL(file);
-
-});
+    alert("名刺を登録しました。");
+    Router.show("contacts");
   });
 },
     follow() {
