@@ -4,13 +4,25 @@ const Router = {
   async init() {
     this.root = document.getElementById('pageRoot');
 
-    document.querySelectorAll('[data-page]').forEach(button => {
+    this.bindGlobalNav();
+
+    await this.show('home');
+  },
+
+  bindGlobalNav() {
+    document.querySelectorAll('.bottom-nav [data-page]').forEach(button => {
       button.addEventListener('click', () => {
         this.show(button.dataset.page);
       });
     });
+  },
 
-    await this.show('home');
+  bindPageLinks() {
+    this.root.querySelectorAll('[data-page]').forEach(button => {
+      button.addEventListener('click', () => {
+        this.show(button.dataset.page);
+      });
+    });
   },
 
   async show(page) {
@@ -18,9 +30,11 @@ const Router = {
 
     this.root.innerHTML = html;
 
-    document.querySelectorAll('[data-page]').forEach(button => {
+    document.querySelectorAll('.bottom-nav [data-page]').forEach(button => {
       button.classList.toggle('active', button.dataset.page === page);
     });
+
+    this.bindPageLinks();
 
     if (App.pages[page]) {
       App.pages[page]();
