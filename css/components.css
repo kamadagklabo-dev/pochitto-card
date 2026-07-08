@@ -225,3 +225,75 @@
 .text-area{
   resize:vertical;
 }
+
+.photo-card{
+
+    display:block;
+
+    cursor:pointer;
+
+}
+
+.photo-placeholder{
+
+    background:white;
+
+    border:2px dashed #d7dfe8;
+
+    border-radius:22px;
+
+    min-height:180px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    transition:.2s;
+
+}
+
+.photo-placeholder:hover{
+
+    border-color:var(--main);
+
+}
+
+.camera-icon{
+
+    font-size:48px;
+
+    margin-bottom:12px;
+
+}
+
+.photo-placeholder h3{
+
+    margin:0;
+
+    font-size:22px;
+
+}
+
+.photo-placeholder p{
+
+    margin-top:8px;
+
+    color:var(--sub);
+
+}
+
+.photo-preview{
+
+    width:100%;
+
+    border-radius:20px;
+
+    display:block;
+
+}

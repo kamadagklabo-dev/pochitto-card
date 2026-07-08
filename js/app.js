@@ -48,6 +48,41 @@ form() {
       alert('登録に失敗しました。');
       console.error(err);
     }
+    const front=document.getElementById("frontImage");
+
+front.addEventListener("change",e=>{
+
+    const file=e.target.files[0];
+
+    if(!file)return;
+
+    const url=URL.createObjectURL(file);
+
+    document.getElementById("frontPreview").innerHTML=`
+        <img
+            src="${url}"
+            class="photo-preview">
+    `;
+
+});
+
+const back=document.getElementById("backImage");
+
+back.addEventListener("change",e=>{
+
+    const file=e.target.files[0];
+
+    if(!file)return;
+
+    const url=URL.createObjectURL(file);
+
+    document.getElementById("backPreview").innerHTML=`
+        <img
+            src="${url}"
+            class="photo-preview">
+    `;
+
+});
   });
 },
     follow() {

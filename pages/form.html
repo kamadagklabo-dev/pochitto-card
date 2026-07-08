@@ -1,15 +1,59 @@
 <div class="form-group">
-  <label>名刺写真</label>
 
-  <input
-    id="cardImage"
-    class="text-input"
-    type="file"
-    accept="image/*"
-    capture="environment">
+  <label>名刺（表）</label>
+
+  <label class="photo-card">
+
+    <input
+      id="frontImage"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      hidden>
+
+    <div id="frontPreview" class="photo-placeholder">
+
+      <div class="camera-icon">📷</div>
+
+      <h3>タップして撮影</h3>
+
+      <p>名刺の表面を撮影します</p>
+
+    </div>
+
+  </label>
+
 </div>
 
-section class="page">
+
+<div class="form-group">
+
+  <label>名刺（裏・任意）</label>
+
+  <label class="photo-card">
+
+    <input
+      id="backImage"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      hidden>
+
+    <div id="backPreview" class="photo-placeholder">
+
+      <div class="camera-icon">📷</div>
+
+      <h3>タップして撮影</h3>
+
+      <p>裏面がある場合のみ</p>
+
+    </div>
+
+  </label>
+
+</div>
+
+<section class="page">
 
   <header class="page-header">
 
