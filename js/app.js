@@ -104,7 +104,7 @@ ocrButton.addEventListener("click", async () => {
 
     console.error(err);
 
-    alert("AI読み取りに失敗しました。");
+   alert("AI読み取りに失敗しました。\n" + err.message);
 
   }
 
