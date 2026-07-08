@@ -19,6 +19,8 @@ contacts() {
   `;
 },
 form() {
+let frontImageBase64 = "";
+let backImageBase64 = "";
   const button = document.getElementById('saveContactButton');
 
   if (!button) return;
@@ -29,7 +31,9 @@ form() {
       name: document.getElementById('name').value,
       phone: document.getElementById('tel').value,
       email: document.getElementById('mail').value,
-      memo: document.getElementById('memo').value
+      memo: document.getElementById('memo').value,
+      frontImageBase64,
+backImageBase64,
     };
 
     if (!data.company || !data.name) {
@@ -48,39 +52,49 @@ form() {
       alert('登録に失敗しました。');
       console.error(err);
     }
-    const front=document.getElementById("frontImage");
+const front = document.getElementById("frontImage");
 
-front.addEventListener("change",e=>{
+front.addEventListener("change", e => {
 
-    const file=e.target.files[0];
+  const file = e.target.files[0];
+  if (!file) return;
 
-    if(!file)return;
+  const reader = new FileReader();
 
-    const url=URL.createObjectURL(file);
+  reader.onload = () => {
 
-    document.getElementById("frontPreview").innerHTML=`
-        <img
-            src="${url}"
-            class="photo-preview">
+    frontImageBase64 = reader.result;
+
+    document.getElementById("frontPreview").innerHTML = `
+      <img src="${reader.result}" class="photo-preview">
     `;
+
+  };
+
+  reader.readAsDataURL(file);
 
 });
 
-const back=document.getElementById("backImage");
+const back = document.getElementById("backImage");
 
-back.addEventListener("change",e=>{
+back.addEventListener("change", e => {
 
-    const file=e.target.files[0];
+  const file = e.target.files[0];
+  if (!file) return;
 
-    if(!file)return;
+  const reader = new FileReader();
 
-    const url=URL.createObjectURL(file);
+  reader.onload = () => {
 
-    document.getElementById("backPreview").innerHTML=`
-        <img
-            src="${url}"
-            class="photo-preview">
+    backImageBase64 = reader.result;
+
+    document.getElementById("backPreview").innerHTML = `
+      <img src="${reader.result}" class="photo-preview">
     `;
+
+  };
+
+  reader.readAsDataURL(file);
 
 });
   });
