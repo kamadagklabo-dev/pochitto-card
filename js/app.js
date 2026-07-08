@@ -67,6 +67,49 @@ form() {
   const button = document.getElementById("saveContactButton");
 
   if (!button) return;
+  
+  const ocrButton = document.getElementById("ocrButton");
+
+if (ocrButton) {
+ocrButton.addEventListener("click", async () => {
+
+  if (!frontImageBase64) {
+
+    alert("先に名刺を撮影してください。");
+
+    return;
+
+  }
+
+  try{
+
+    const result =
+      await API.ocrContact(frontImageBase64);
+
+    document.getElementById("company").value =
+      result.company || "";
+
+    document.getElementById("name").value =
+      result.name || "";
+
+    document.getElementById("tel").value =
+      result.phone || "";
+
+    document.getElementById("mail").value =
+      result.email || "";
+
+    alert("AI読み取りが完了しました。");
+
+  }catch(err){
+
+    console.error(err);
+
+    alert("AI読み取りに失敗しました。");
+
+  }
+
+});
+}
 
   button.addEventListener("click", async () => {
     const data = {

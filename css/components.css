@@ -297,3 +297,13 @@
     display:block;
 
 }
+
+.secondary-button{
+  width:100%;
+  height:48px;
+  margin-bottom:12px;
+  border-radius:16px;
+  background:var(--main-soft);
+  color:var(--main);
+  font-weight:700;
+}

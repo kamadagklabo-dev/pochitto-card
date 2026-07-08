@@ -22,3 +22,16 @@ const API = {
     return json.data;
   }
 };
+
+const ocrButton = document.getElementById("ocrButton");
+
+if (ocrButton) {
+  ocrButton.addEventListener("click", async () => {
+    if (!frontImageBase64) {
+      alert("先に名刺の表面を撮影してください。");
+      return;
+    }
+
+    alert("次にAI読み取り処理をつなぎます。");
+  });
+}
